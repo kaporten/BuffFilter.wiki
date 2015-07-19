@@ -11,10 +11,12 @@ As per BuffFilter v6.0, it is possible for unit frame authors to integrate with 
 
 ## Example application
 ### toc.xml
-	<?xml version="1.0" encoding="UTF-8"?>
-	<Addon Author="porten" APIVersion="10" Name="BuffFilter_IntegrationDemo" Description="Demo app to showcase 3rd-party unit frames integration with BuffFilter.">
-		<Script Name="BuffFilter_IntegrationDemo.lua"/>    
-	</Addon>
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<Addon Author="porten" APIVersion="10" Name="BuffFilter_IntegrationDemo" Description="Demo app to showcase 3rd-party unit frames integration with BuffFilter.">
+	<Script Name="BuffFilter_IntegrationDemo.lua"/>    
+</Addon>
+```
 
 ### BuffFilter_IntegrationDemo.lua
 	--[[
