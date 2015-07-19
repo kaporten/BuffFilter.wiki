@@ -9,7 +9,23 @@ As per BuffFilter v6.0, it is possible for unit frame authors to integrate with 
 1. Have your addon register as event handler for the `BuffFilter_RegisterSupportedAddons` event.
 1. As reaction to the event, call `BuffFilter:RegisterSupportedAddon(...)`. Input is the required configuration-block for BuffFilter to scan/filter your addon. 
 
-Note that the `BuffFilter_RegisterSupportedAddons` event is fired multiple times during the first 30 seconds after loading BuffFilter. Re-registering your addon each time the event is received is perfectly safe.
+## API specification
+### Event: BuffFilter_RegisterSupportedAddons
+The event `BuffFilter_RegisterSupportedAddons` is fired when BuffFilter is ready to register 3rd party configuration. 
+
+The event has no parameters.
+
+To avoid load-time/dependency ordering issues, the event is fired multiple times during the first 30 seconds after BuffFilter is fully loaded. Re-registering your addon each time the event is received is perfectly safe.
+
+### Function: RegisterSupportedAddon
+As response to the `BuffFilter_RegisterSupportedAddons` event, your unit frame addon should call function
+`BuffFilter:RegisterSupportedAddon(strAddonName, tAddonDetails)`
+
+* strAddonName should be the name of your unit frame addon
+* tAddonDetails specifies how to "dig out" the buff/debuff bars inside your unit frame addon
+
+### Data structures: tAddonDetails
+(TODO: description. For now, just see the example app below)
 
 ## Example application
 This short example app shows how to replace the configuration for the stock Carbine "TargetFrames" unit frames addon.
@@ -53,7 +69,7 @@ function BuffFilter_IntegrationDemo:OnRegisterSupportedAddons()
 	
 	-- Build configuration matching your custom unit frames replacement addon
 	-- In this case; the "TargetFrame" stock UI
-	local tAddonConfig = {
+	local tAddonDetails = {
 		tTargetType = {
 			[BF.eTargetTypes.Player] = "luaUnitFrame",
 			[BF.eTargetTypes.Target] = "luaTargetFrame",
@@ -79,7 +95,7 @@ function BuffFilter_IntegrationDemo:OnRegisterSupportedAddons()
 
 	-- Register the above configuration for the TargetFrame addon, 
 	-- replacing any existing (built-in or previously registered) configuration.
-	BF:RegisterSupportedAddon("TargetFrame", tAddonConfig)
+	BF:RegisterSupportedAddon("TargetFrame", tAddonDetails)
 end
 
 function BuffFilter_IntegrationDemo.Filter(wndBuffBar, eTargetType, eBuffType, strAddonName, tAddonDetails)
