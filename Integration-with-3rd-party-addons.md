@@ -83,6 +83,7 @@ function BuffFilter_IntegrationDemo:OnRegisterSupportedAddons()
 			[BF.eTargetTypes.Player] = "luaUnitFrame",
 			[BF.eTargetTypes.Target] = "luaTargetFrame",
 			[BF.eTargetTypes.Focus] = "luaFocusFrame"
+			-- [BF.eTargetTypes.TargetOfTarget] = "..." -- Not supported in TargetFrame
 		},
 		tBuffType = {
 			[BF.eBuffTypes.Buff] = "BeneBuffBar",
