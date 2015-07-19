@@ -7,34 +7,9 @@ As per BuffFilter v6.0, it is possible for unit frame authors to integrate with 
 
 ## Short version
 1. Have your addon register as event handler for the `BuffFilter_RegisterSupportedAddons` event.
-1. As reaction to the event, call `BuffFilter:RegisterSupportedAddon(...)`. Input is the required configuration-block for BuffFilter to scan/filter your addon. 
+1. As reaction to the event, call `BuffFilter:RegisterSupportedAddon(strAddonName, tAddonDetails)`. The `tAddonDetails` structure contains the required details for BuffFilter to scan/filter buffbars in your addon. 
 
 See the example app below, it's pretty simple.
-
-## API specification
-### Event: BuffFilter_RegisterSupportedAddons
-The event `BuffFilter_RegisterSupportedAddons` is fired when BuffFilter is ready to register 3rd party configuration. 
-
-The event has no parameters.
-
-To avoid load-time/dependency ordering issues, the event is fired multiple times during the first 30 seconds after BuffFilter is fully loaded. Re-registering your addon each time the event is received is perfectly safe.
-
-### Function: RegisterSupportedAddon
-As response to the `BuffFilter_RegisterSupportedAddons` event, your unit frame addon should call function
-`BuffFilter:RegisterSupportedAddon(strAddonName, tAddonDetails)`
-
-* strAddonName should be the name of your unit frame addon
-* tAddonDetails specifies how to "dig out" the buff/debuff bars inside your unit frame addon
-
-### Data structure: tAddonDetails
-The fDiscoverBar parameter should be a function taking 3 parameters:
-* addon: Reference to your addon
-* strTargetType: One of your specified values in tTargetType
-* strBuffType: One of your specified values in tBuffType
-
-The fDiscoverBar is called for every possible combination of strTargetType*strBuffType, and should return a reference to the buff-bar to be filtered. 
-
-(TODO: Further description. For now, just see the example app below)
 
 ## Example application
 This short example app shows how to replace the configuration for the stock Carbine "TargetFrames" unit frames addon.
@@ -122,3 +97,47 @@ end
 
 BuffFilter_IntegrationDemo:Init()
 ```
+
+## API specification
+Before 
+### Event: BuffFilter_RegisterSupportedAddons
+The event `BuffFilter_RegisterSupportedAddons` is fired when BuffFilter is ready to register 3rd party configurations. 
+
+The event has no parameters.
+
+To avoid dependency/load-time ordering issues, the event is fired multiple times during the first 30 seconds after BuffFilter is fully loaded. Re-registering your addon each time the event is received is perfectly safe.
+
+### Function: RegisterSupportedAddon
+As response to the `BuffFilter_RegisterSupportedAddons` event, your unit frame addon should call function
+`BuffFilter:RegisterSupportedAddon(strAddonName, tAddonDetails)`
+
+* `strAddonName` is the name of your unit frame addon (so your addon can be located via `Apollo.GetAddon(strAddonName)`.
+* `tAddonDetails` specifies how to "dig out" the buff/debuff bars inside your unit frame addon.
+
+### Data structure: tAddonDetails
+`tAddonDetails` is a table with the following properties:
+
+#### tTargetType (required)
+Table containing (typically 3 or 4) key/value pairs, one pair for each target-type of bar your addon supports. F.ex. one pair for the Player-frame, one pair for the Target frame etc.
+
+The key must be one of `BuffFilter.eTargetType`. The value must be whatever you need to locate the bar of this type inside your addon (as input to `fDiscoverBar`).
+
+Typically, you'll want to provide details for Player, Target and Focus frames. And only supply values for TargetOfTarget if your unit frame addon actually has buff-bars for TargetOfTarget.
+
+#### tBuffType (required)
+Each target frame (as specified in tTargetType) normally has two distinct bars; buffs and debuffs. 
+
+#### fDiscoverBar (required)
+The `fDiscoverBar` property is a function taking 3 parameters:
+* `addon`: Reference to your addon
+* `strTargetType`: One of the specified values in tTargetType
+* `strBuffType`: One of the specified values in tBuffType
+
+The fDiscoverBar is called for every possible combination of strTargetType*strBuffType, and should return a reference to the buff-bar to be filtered. 
+
+#### fFilterBar / fSortBar (optional)
+Functions taking 5 input parameters: `wndBuffBar, eTargetType, eBuffType, strAddonName, tAddonDetails)`.
+These functions are responsible for actually filtering or sorting individual buffs on the `wndBuffBar` (buff container control) located via fDiscoverBar.
+
+If you addon use the stock `BuffContainerWindow` controls, you don't have to specify these.
+
