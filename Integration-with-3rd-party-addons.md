@@ -6,10 +6,14 @@ For BuffFilter to integrate with these addons, detailed information about the ad
 As per BuffFilter v6.0, it is possible for unit frame authors to integrate with BuffFilter, instead of just the other way around.
 
 ## Short version
-1. Have your addon register as event handler for the "BuffFilter_RegisterSupportedAddons" event.
-1. As reaction to the event, call BuffFilter:RegisterSupportedAddon(...). Input is the required configuration-block for BuffFilter to scan/filter your addon.
+1. Have your addon register as event handler for the `BuffFilter_RegisterSupportedAddons` event.
+1. As reaction to the event, call `BuffFilter:RegisterSupportedAddon(...)`. Input is the required configuration-block for BuffFilter to scan/filter your addon. 
+
+Note that the `BuffFilter_RegisterSupportedAddons` event is fired multiple times during the first 30 seconds after loading BuffFilter. Re-registering your addon each time the event is received is perfectly safe.
 
 ## Example application
+This short example app shows how to replace the configuration for the stock Carbine "TargetFrames" unit frames addon.
+
 ### toc.xml
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -20,10 +24,6 @@ As per BuffFilter v6.0, it is possible for unit frame authors to integrate with 
 
 ### BuffFilter_IntegrationDemo.lua
 ```lua
---[[
-	BuffFilter Integration Demo	
---]]
-
 require "Apollo"
 require "Window"
 
@@ -46,7 +46,6 @@ function BuffFilter_IntegrationDemo:OnLoad()
 	-- Event "BuffFilter_RegisterSupportedAddons" is fired several times in the first 30 seconds after loading
 	Apollo.RegisterEventHandler("BuffFilter_RegisterSupportedAddons", "OnRegisterSupportedAddons", BuffFilter_IntegrationDemo)
 end
-
 
 function BuffFilter_IntegrationDemo:OnRegisterSupportedAddons()
 	-- Ref to BF for functions and enums
