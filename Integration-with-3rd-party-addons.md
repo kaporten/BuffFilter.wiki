@@ -26,7 +26,7 @@ As response to the `BuffFilter_RegisterSupportedAddons` event, your unit frame a
 * strAddonName should be the name of your unit frame addon
 * tAddonDetails specifies how to "dig out" the buff/debuff bars inside your unit frame addon
 
-### Data structures: tAddonDetails
+### Data structure: tAddonDetails
 (TODO: description. For now, just see the example app below)
 
 ## Example application
