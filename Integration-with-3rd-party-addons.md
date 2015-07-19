@@ -3,7 +3,7 @@ Current versions of BuffFilter come with built-in knowledge of the most popular 
 
 For BuffFilter to integrate with these addons, detailed information about the addons' internal structure is required. Having this information hardcoded in BuffFilter means that any internal structure change in the addon must be reflected in BuffFilters configuration. Supporting new unit frame addons also requires BuffFilter changes/releases.
 
-As per BuffFilter v6.0, it is possible for unit frame authors to integrate with BuffFilter, instead of just the other way around.
+As per BuffFilter v6.0, it is possible for unit frame authors to integrate with BuffFilter, instead of just the other way around. This allows unit frame authors to refactor as they wish without breaking BuffFilter support.
 
 ## Short version
 1. Have your addon register as event handler for the `BuffFilter_RegisterSupportedAddons` event.
