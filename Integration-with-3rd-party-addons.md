@@ -9,6 +9,8 @@ As per BuffFilter v6.0, it is possible for unit frame authors to integrate with 
 1. Have your addon register as event handler for the `BuffFilter_RegisterSupportedAddons` event.
 1. As reaction to the event, call `BuffFilter:RegisterSupportedAddon(...)`. Input is the required configuration-block for BuffFilter to scan/filter your addon. 
 
+See the example app below, it's pretty simple.
+
 ## API specification
 ### Event: BuffFilter_RegisterSupportedAddons
 The event `BuffFilter_RegisterSupportedAddons` is fired when BuffFilter is ready to register 3rd party configuration. 
