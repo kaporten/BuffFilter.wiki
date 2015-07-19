@@ -27,7 +27,14 @@ As response to the `BuffFilter_RegisterSupportedAddons` event, your unit frame a
 * tAddonDetails specifies how to "dig out" the buff/debuff bars inside your unit frame addon
 
 ### Data structure: tAddonDetails
-(TODO: description. For now, just see the example app below)
+The fDiscoverBar parameter should be a function taking 3 parameters:
+* addon: Reference to your addon
+* strTargetType: One of your specified values in tTargetType
+* strBuffType: One of your specified values in tBuffType
+
+The fDiscoverBar is called for every possible combination of strTargetType*strBuffType, and should return a reference to the buff-bar to be filtered. 
+
+(TODO: Further description. For now, just see the example app below)
 
 ## Example application
 This short example app shows how to replace the configuration for the stock Carbine "TargetFrames" unit frames addon.
